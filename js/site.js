@@ -1225,8 +1225,10 @@
        कोई भी गिनकर पकड़ सकता था। यहाँ संख्या उसी सूची से निकाली जाती है जो
        पृष्ठ पर दिखाई दे रही है, यानी पृष्ठ वही कहता है जो वह दिखा सकता है।
        v18 में सर्वर भी यही गिनेगा, तब यह पंक्ति अपने आप बेअसर हो जाएगी। */
-    if (stats && stats.inqlabByJila) {
-      stats.inqlabJile = stats.inqlabByJila.filter(function (r) {
+    var jSec = document.querySelector('[data-jila-section]');
+    var jSrc = (jSec && jSec.getAttribute('data-jila-src')) || 'inqlab';
+    if (stats && stats[jSrc + 'ByJila']) {
+      stats[jSrc + 'Jile'] = stats[jSrc + 'ByJila'].filter(function (r) {
         return r.naam !== JILA_ANYA;
       }).length;
     }
@@ -1259,7 +1261,7 @@
     }
     pahunch(stats);
     renderDistricts(stats.byDistrict, stats.jilaBahar);
-    renderJilaList(stats.inqlabByJila, stats.inqlabBahar, stats.inqlabVyakti);
+    renderJilaList(stats[jSrc + 'ByJila'], stats[jSrc + 'Bahar'], stats[jSrc + 'Vyakti']);
     return painted;
   }
 
@@ -1643,7 +1645,10 @@
       var st = document.createElement('strong');
       st.textContent = jodo;
       el.appendChild(st);
-      el.appendChild(document.createTextNode(' से ' + nf2.format(vy) + ' लोग जुड़े हैं।'));
+      /* एक के लिए "1 लोग जुड़े हैं" ग़लत हिंदी है, और बाहर से पहली
+         प्रविष्टि आते ही वही वाक्य सबसे पहले छपता है। */
+      el.appendChild(document.createTextNode(vy === 1 ? ' से 1 व्यक्ति जुड़ा है।'
+                                                      : ' से ' + nf2.format(vy) + ' लोग जुड़े हैं।'));
       el.hidden = false;
     };
     var sab = bahar || [];

@@ -775,7 +775,7 @@
       <p>ये वेबसाइट पर आए पंजीकरण हैं। गिनती सीधे पंजीकरण की सूची से आती है।</p>
     </div>
     <div class="counters">
-      <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-users"></use></svg><b data-stat="kisan23Vyakti" data-count="0" data-loading>0</b><span>पंजीकृत व्यक्ति</span></div>
+      <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-users"></use></svg><b data-stat="kisan23Vyakti" data-count="0" data-loading>0</b><span>पंजीकृत परिवार</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-parenting"></use></svg><b data-stat="kisan23UpvaasSadasya" data-count="0" data-loading>0</b><span>उपवास करने वाले सदस्य</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-village"></use></svg><b data-stat="kisan23Gaon" data-count="0" data-loading>0</b><span>गाँव / शहर</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-pin"></use></svg><b data-stat="kisan23Jile" data-count="0" data-loading>0</b><span data-jile-label>जुड़े हुए जिले</span></div>
@@ -785,6 +785,27 @@
     </div>
     <p class="form-note center" style="margin-inline:auto">आयोजन सूचना में लिखी अपेक्षित सहभागियों की संख्याएँ अनुमान हैं, इसलिए ऊपर की गिनती में नहीं जोड़ी जातीं।</p>
     <p class="form-note center" style="margin-inline:auto" data-stats-note hidden></p>
+  </div>
+</section>
+
+<!-- ================= जिलेवार ================= -->
+<!-- अपने जिले का नाम देखकर लोग जुड़ते हैं, और जिनका जिला सूची में नहीं है
+     वे उसे सूची में लाने के लिए जुड़ते हैं। दोनों तरफ़ से यही काम करता है।
+     data-jila-src बताता है कि किस अभियान की सूची चाहिए; पुराना deploy यह
+     सूची भेजता ही नहीं, इसलिए खंड छिपा हुआ शुरू होता है। -->
+<section class="section section--tint" id="jile" aria-labelledby="jile-h"
+         data-jila-section data-jila-src="kisan23" data-camp="kisan23" hidden>
+  <div class="wrap stack">
+    <div class="section-head">
+      <p class="eyebrow">कहाँ से कितने</p>
+      <h2 id="jile-h">आपके जिले से कितने जुड़े</h2>
+      <p>संख्या उस जिले से सपरिवार उपवास का संकल्प लेने वाले कुल सदस्यों की है।</p>
+    </div>
+    <ul class="jila-list" data-jila-list></ul>
+    <button class="jila-more" type="button" data-jila-more aria-expanded="false" hidden></button>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-bache hidden></p>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-rajya hidden></p>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-desh hidden></p>
   </div>
 </section>
 

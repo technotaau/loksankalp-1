@@ -49,7 +49,7 @@ var MAX_SABHA_SANKHYA = 50000;
 // at runtime; the two are simply the same rule stated on both sides, and the
 // form must not let through what this refuses to count.
 var MAX_UPVAAS_SADASYA = 9;
-var CODE_VERSION = 41;          // bump when this file changes; shown in every response
+var CODE_VERSION = 42;          // bump when this file changes; shown in every response
 
 // ---- संकल्प साथी का बंद करने का स्विच ------------------------------------
 //
@@ -1098,19 +1098,28 @@ function computeStats() {
      भी जुड़ते हैं, क्योंकि वे जगहें हैं : जिस गाँव तक अभियान पहुँचा वह
      मुखपृष्ठ की गिनती से बाहर नहीं रहना चाहिए। */
   var k23Gaon = {}, k23Jile = {}, k23Rajya = {}, k23Desh = {};
-  var k23Jagah = function (spec, rowsArr) {
+  /* जिलेवार सूची, इंकलाब 28 जैसी। parivar एक पंक्ति यानी एक पंजीकरण है,
+     और vyakti उस पंजीकरण के साथ उपवास रखने वाले सदस्य। bahar में राजस्थान
+     से बाहर के राज्य और देश आते हैं, ताकि बाहर से जुड़ने वाले को भी अपना
+     नाम दिखे। यह सूची सिर्फ़ व्यक्तिगत पंजीकरण से बनती है : आयोजन सूचना की
+     संख्याएँ अनुमान हैं और उन्हें गिनी हुई संख्या के साथ नहीं मिलाया जाता। */
+  var k23ByJila = {}, k23Bahar = {};
+  var k23Jagah = function (spec, rowsArr, baaltiBhi) {
     var g = colOf(ss, spec, 'gaon');
     var idx = jagahIdx(ss, spec);
+    var sIdx = baaltiBhi ? colOf(ss, spec, 'upvaasSadasya') : -1;
     rowsArr.forEach(function (r) {
       if (g >= 0) { var v = normPlace(r[g]); if (isPlace(v)) k23Gaon[v] = 1; }
       var j = kahanSe(r, idx);
-      if (j && j.kya === 'देश')       k23Desh[j.naam] = 1;
-      else if (j && j.kya === 'राज्य') k23Rajya[j.naam] = 1;
-      else if (j)                      k23Jile[j.naam] = 1;
+      var b = null;
+      if (j && j.kya === 'देश')       { k23Desh[j.naam] = 1;  if (baaltiBhi) b = bucket(k23Bahar,  j.naam, 'देश'); }
+      else if (j && j.kya === 'राज्य') { k23Rajya[j.naam] = 1; if (baaltiBhi) b = bucket(k23Bahar,  j.naam, 'राज्य'); }
+      else if (j)                      { k23Jile[j.naam] = 1;  if (baaltiBhi) b = bucket(k23ByJila, j.naam, 'जिला'); }
+      if (b) { b.parivar++; b.vyakti += (sIdx >= 0 ? count(r[sIdx]) : 0) || 1; }
     });
   };
-  k23Jagah(FORMS.kisan23, k23Rows);
-  k23Jagah(FORMS.kisan23Aayojan, k23aRows);
+  k23Jagah(FORMS.kisan23, k23Rows, true);
+  k23Jagah(FORMS.kisan23Aayojan, k23aRows, false);
 
   /* सपरिवार उपवास रखने वाले कुल सदस्य। 26 नवंबर 2026 को यह खाना फ़ॉर्म में
      जोड़ा गया, इसलिए उससे पहले की पंक्तियों में यह ख़ाली है। ख़ाली, शून्य या
@@ -1394,6 +1403,8 @@ function computeStats() {
   };
   stats.inqlabByJila = listOf(i28ByJila);
   stats.inqlabBahar  = listOf(i28Bahar);
+  stats.kisan23ByJila = listOf(k23ByJila);
+  stats.kisan23Bahar  = listOf(k23Bahar);
 
   stats.byDistrict = Object.keys(byDistrict).map(function (d) {
     return { jila: d, gaon: Object.keys(byDistrict[d].gaon).length,

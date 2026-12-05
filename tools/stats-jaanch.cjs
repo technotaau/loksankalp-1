@@ -69,6 +69,18 @@ tab(F.kisan23Aayojan, [
 ]);
 
 const s = ctx.computeStats();
+// जिलेवार सूची अलग से जाँचिए : वह गिनती नहीं, पंक्तियों की सूची है
+const jl = s.kisan23ByJila || [], bh = s.kisan23Bahar || [];
+const chhapo = (n, l) => console.log('   ' + n + ' : ' +
+  (l.length ? l.map(r => r.naam + ' (परिवार ' + r.parivar + ', व्यक्ति ' + r.vyakti + ')').join(' | ') : '(ख़ाली)'));
+console.log('किसान संकल्प की जिलेवार सूची :');
+chhapo('जिले', jl); chhapo('बाहर', bh);
+const jilaThik = jl.length === 1 && jl[0].naam === 'बीकानेर' && jl[0].parivar === 2 && jl[0].vyakti === 6;
+const baharThik = bh.length === 1 && bh[0].naam === 'पंजाब' && bh[0].parivar === 1 && bh[0].vyakti === 1;
+console.log((jilaThik ? '✓' : '✗') + '  बीकानेर : 2 परिवार, 6 व्यक्ति (5 + ख़ाली वाला 1)');
+console.log((baharThik ? '✓' : '✗') + '  पंजाब बाहर वाली सूची में : 1 परिवार, 1 व्यक्ति');
+if (!jilaThik || !baharThik) process.exitCode = 1;
+
 const चाहिए = { atithyaVyakti:1, atithyaParivar:4, atithyaParivarVayask:8,
                 atithyaSabhaen:3, atithyaSabhaUpasthit:280,
                 atithyaGramSankalp:1,      // कूजटी एक बार, चूरू नहीं (दायरा छोटा)
