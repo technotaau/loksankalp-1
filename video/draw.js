@@ -482,4 +482,7 @@ DRAW.vyakti = function(st, s, lt){
   t.appendChild(g);
   w.appendChild(t);
   st.appendChild(w);
+  /* चित्र का श्रेय। कुछ चित्र खुले लाइसेंस के अंतर्गत हैं और उनमें श्रेय
+     देना शर्त है, इसलिए वह पर्दे पर भी आना चाहिए, सिर्फ़ साइट पर नहीं। */
+  if(s.patta) patta(st, s.patta, lt, 1.2);
 };
