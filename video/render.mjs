@@ -11,7 +11,10 @@ if(SE===0) fs.rmSync(OUT,{recursive:true,force:true});
 fs.mkdirSync(OUT,{recursive:true});
 const b=await chromium.launch({executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
   args:['--headless','--no-sandbox','--force-device-scale-factor=1','--disable-lcd-text']});
-const pg=await (await b.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1})).newPage();
+/* पर्दे का नाप। कुछ न दिया जाए तो वही 1920x1080 जो पहले था, इसलिए पुरानी
+   प्रति ज्यों की त्यों बनती है। खड़ी प्रति के लिए W=1080 H=1920। */
+const W=Number(process.env.W||1920), H=Number(process.env.H||1080);
+const pg=await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1})).newPage();
 const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
 await pg.goto('http://localhost:8750/video/'+(process.argv[2]||'video.html'),{waitUntil:'networkidle'});
 await pg.evaluate(()=>document.fonts.ready);
