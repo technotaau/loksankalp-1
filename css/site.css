@@ -1240,3 +1240,29 @@ main [id] { scroll-margin-top: calc(var(--ls-sticky, 5rem) + .8rem); }
 }
 .helplines a:hover strong, .helplines a:focus-visible strong { text-decoration: underline; }
 .helplines span { color: var(--ls-ink-soft); }
+
+/* खड़ी वीडियो
+ *
+ * वीडियो 608x1080 की है। बिना बाँधे बड़े पर्दे पर वह पूरा पन्ना घेर
+ * लेती है और पढ़ने वाले को नीचे का कुछ दिखता ही नहीं। इसलिए ऊँचाई
+ * पर्दे के हिसाब से बाँधी, और चौड़ाई उसी अनुपात से अपने आप निकलती है।
+ *
+ * aspect-ratio लगा है ताकि चित्र उतरने से पहले ही जगह घिर जाए और
+ * पन्ना उछले नहीं। background गहरा है : poster उतरने तक वहाँ क्रीम
+ * रंग का डिब्बा चमकता था।
+ */
+.film { display: flex; justify-content: center; }
+.film__v {
+  width: auto;
+  height: min(78vh, 40rem);
+  max-width: 100%;
+  aspect-ratio: 608 / 1080;
+  border-radius: 14px;
+  background: #0B1526;
+  box-shadow: 0 10px 30px rgba(11, 21, 38, .18);
+}
+@media (max-width: 560px) {
+  /* फ़ोन पर चौड़ाई ही बाँधिए : vh वहाँ भरोसे का नहीं, पता-पट्टी
+     छिपने-दिखने पर बदलता रहता है और वीडियो हर बार उछलती है। */
+  .film__v { width: 100%; height: auto; }
+}

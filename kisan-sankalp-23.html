@@ -112,7 +112,7 @@
 </section>
 
 <!-- ================= आह्वान ================= -->
-<section class="section section--tint">
+<section class="section">
   <div class="wrap split">
     <!-- चित्र भारतीय डाक विभाग का जारी किया हुआ है और GODL-India के अंतर्गत
          है, इसलिए श्रेय देना ज़रूरी है। वही figcaption में लिखा है। -->
@@ -140,6 +140,36 @@
   <div class="wrap stack">
     <p class="cluster cluster--center mt-2">
       <a class="btn btn--primary btn--lg" href="#panjikaran"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-pledge"></use></svg>मैं सपरिवार उपवास के लिए पंजीकरण करूँ</a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= वीडियो ================= -->
+<!-- फ़ाइल अपने ही सर्वर से चलती है, यूट्यूब से नहीं। गाँव के फ़ोन पर
+     यूट्यूब का पन्ना खुलने में ही देर लगती है, और कई जगह वह खुलता ही
+     नहीं। preload="none" इसलिए है कि जब तक कोई दबाए नहीं, एक भी बाइट
+     न उतरे; तब तक सिर्फ़ ढकने वाला चित्र दिखता है, जो 60 KB का है।
+     वीडियो खड़ी है (608x1080), इसलिए चौड़ाई बाँधी हुई है, वरना बड़े
+     पर्दे पर वह पूरा पन्ना घेर लेती। -->
+<section class="section section--tint" id="film" aria-labelledby="film-h">
+  <div class="wrap stack">
+    <div class="section-head">
+      <p class="eyebrow">एक मिनट अठारह सेकंड</p>
+      <h2 id="film-h">अभियान का संदेश, सुनिए</h2>
+      <p>अपने गाँव, परिवार और समूह में यही वीडियो आगे भेजिए। अंत में दिए QR से सीधे पंजीकरण हो जाता है।</p>
+    </div>
+    <div class="film">
+      <video class="film__v" controls playsinline preload="none"
+             poster="assets/video/kisan-sankalp-23-poster.jpg"
+             width="608" height="1080">
+        <source src="assets/video/kisan-sankalp-23.mp4" type="video/mp4">
+        आपका ब्राउज़र यह वीडियो नहीं चला पा रहा।
+        <a href="assets/video/kisan-sankalp-23.mp4" download>वीडियो उतार लीजिए</a>।
+      </video>
+    </div>
+    <p class="cluster cluster--center">
+      <a class="btn btn--primary btn--lg" href="#panjikaran"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-pledge"></use></svg>मैं सपरिवार उपवास के लिए पंजीकरण करूँ</a>
+      <a class="btn btn--ghost btn--lg" href="assets/video/kisan-sankalp-23.mp4" download><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-download"></use></svg>वीडियो उतारिए (5.6 MB)</a>
     </p>
   </div>
 </section>
