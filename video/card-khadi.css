@@ -26,3 +26,14 @@ body{font-family:"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antial
 .chaap{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px}
 .chaap img{width:56px;height:56px}
 .chaap span{font-family:"Tiro Devanagari Hindi",serif;font-size:40px;color:var(--gehra)}
+
+/* QR : वीडियो देखते हुए कोई दूसरे फ़ोन से पढ़ेगा, इसलिए नापकर बड़ा रखा।
+ * 380px यानी पर्दे की चौड़ाई का एक तिहाई से ज़्यादा; 33 खानों वाले इस
+ * कोड में हर खाना लगभग 10px का पड़ता है, जो दबाव (compression) झेल
+ * जाता है। सफ़ेद किनारा जान बूझकर है : उसके बिना कोड पढ़ा नहीं जाता।
+ * रंग काला-सफ़ेद ही रखा, क्रीम पर नहीं : पढ़ने की पक्की शर्त पहले है।
+ */
+.qr{width:380px;height:380px;margin:40px auto 0;padding:14px;background:#fff;
+  border:1px solid var(--lakeer);border-radius:10px}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qr-kahe{font-size:26px;color:var(--soft);margin-top:18px}

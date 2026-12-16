@@ -27,7 +27,7 @@ LIST=(
   "$C/G-upvaas.mp4    0.00 9.80"   # परिवार का उपवास
   "$C/J-mana.mp4      0.00 4.55"   # मनुहार से मना, हाथ में चाय
   "$C/K-shapath.mp4   0.00 6.80"   # गाँव मिलकर हाथ उठाकर संकल्प लेता है
-  "$S/11.mp4          0.00 7.07"   # अंत का पर्दा
+  "$S/11.mp4          0.00 9.35"   # अंत का पर्दा; QR पढ़ने भर लंबा
 )
 
 IN=(); FC=""; n=${#LIST[@]}
@@ -51,7 +51,7 @@ FC="${FC%;}"
 echo "कुल लंबाई : $(echo "$off + $(read -r _ _ l <<< "${LIST[$((n-1))]}"; echo $l)" | bc) सेकंड"
 
 ffmpeg -y -v error -stats "${IN[@]}" -i "$D/mix.wav" \
-  -filter_complex "$FC;[vv]fade=t=in:st=0:d=0.8,fade=t=out:st=75.0:d=1.1[vo]" \
+  -filter_complex "$FC;[vv]fade=t=in:st=0:d=0.8,fade=t=out:st=77.3:d=1.1[vo]" \
   -map "[vo]" -map "$n:a" \
   -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -r 24 \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
