@@ -1731,10 +1731,9 @@
     'atithya-done': 'atithya',
     'atithya-parivar-done': 'atithyaParivar',
     'atithya-gram-done': 'atithyaGram',
-    /* किसान संकल्प 23। दो अलग शीट : एक व्यक्ति का अपना पंजीकरण, और एक
-       गाँव या संस्था के आयोजन की सूचना, जिसमें संख्याएँ अनुमान होती हैं। */
-    'kisan23-done': 'kisan23',
-    'kisan23-aayojan-done': 'kisan23Aayojan'
+    /* किसान संकल्प 23। आयोजन सूचना वाला फ़ॉर्म 16 दिसंबर को पन्ने से
+       हटा दिया गया, इसलिए यहाँ अब सिर्फ़ व्यक्तिगत पंजीकरण बचा है। */
+    'kisan23-done': 'kisan23'
   };
 
   var MAX_EDGE = 1600;   // px on the long side

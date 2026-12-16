@@ -49,7 +49,7 @@ var MAX_SABHA_SANKHYA = 50000;
 // at runtime; the two are simply the same rule stated on both sides, and the
 // form must not let through what this refuses to count.
 var MAX_UPVAAS_SADASYA = 9;
-var CODE_VERSION = 42;          // bump when this file changes; shown in every response
+var CODE_VERSION = 43;          // bump when this file changes; shown in every response
 
 // ---- संकल्प साथी का बंद करने का स्विच ------------------------------------
 //
@@ -186,7 +186,11 @@ var FORMS = {
      गिनी हुई नहीं। इसीलिए दोनों अलग शीट में जाते हैं और उनकी गिनती कभी
      जोड़कर नहीं दिखाई जाती : एक आयोजन में दो सौ लोगों के आने का अनुमान
      दो सौ पंजीकरण नहीं है। मसौदे में भी यही लिखा है। */
-  kisan23: { must: ['naam', 'mobile', 'gaon', 'vayask', 'sahmati'],
+  /* सहमति और 18 वर्ष वाले खाने 16 दिसंबर को फ़ॉर्म से हटा दिए गए।
+     must में इन्हें छोड़े रखना ख़तरनाक था : पन्ना उन्हें भेजता ही नहीं,
+     इसलिए हर पंजीकरण ठुकरा दिया जाता। fields में ये अब भी हैं, ताकि
+     पुरानी पंक्तियों के खाने अपनी जगह बने रहें; आगे वे ख़ाली आएँगे। */
+  kisan23: { must: ['naam', 'mobile', 'gaon'],
               tab: 'किसान संकल्प 23', regPrefix: 'KS23',
               fields: ['regNo', 'naam', 'upvaasSadasya', 'mobile', 'gaon', 'block', 'jila',
                        'rajya', 'desh', 'deshAnya', 'vayask', 'sahmati',
@@ -234,7 +238,10 @@ var FORM_SHUT = {
   /* किसान संकल्प 23 : वही घड़ी जो js/site.js के CAMPAIGNS.kisan23.closes
      में है। आयोजन 23 दिसंबर को है, इसलिए पंजीकरण उसी रात बंद होता है। */
   kisan23:        Date.UTC(2026, 11, 23, 18, 30),   // 24 दिस॰ 00:00 IST
-  kisan23Aayojan: Date.UTC(2026, 11, 23, 18, 30)
+  /* आयोजन सूचना : फ़ॉर्म 16 दिसंबर को पन्ने से हटा दिया गया। दरवाज़ा भी
+     उसी दिन बंद, वरना जिसके फ़ोन में पुराना पन्ना अटका हो वह चुपचाप पंक्ति
+     लिख देता। पुरानी चार पंक्तियाँ गिनी जाती रहेंगी। */
+  kisan23Aayojan: Date.UTC(2026, 11, 15, 18, 30)   // 16 दिस॰ 00:00 IST
 };
 
 // Human-readable column headings.

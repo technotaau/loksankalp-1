@@ -112,7 +112,7 @@
 </section>
 
 <!-- ================= आह्वान ================= -->
-<section class="section">
+<section class="section section--tint">
   <div class="wrap split">
     <!-- चित्र भारतीय डाक विभाग का जारी किया हुआ है और GODL-India के अंतर्गत
          है, इसलिए श्रेय देना ज़रूरी है। वही figcaption में लिखा है। -->
@@ -140,13 +140,12 @@
   <div class="wrap stack">
     <p class="cluster cluster--center mt-2">
       <a class="btn btn--primary btn--lg" href="#panjikaran"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-pledge"></use></svg>मैं सपरिवार उपवास के लिए पंजीकरण करूँ</a>
-      <a class="btn btn--secondary btn--lg" href="#aayojan"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-village"></use></svg>मैं अपने गाँव या संस्था में आयोजन की सूचना दूँ</a>
     </p>
   </div>
 </section>
 
 <!-- ================= यह अभियान क्यों ================= -->
-<section class="section section--tint" aria-labelledby="kyon">
+<section class="section" aria-labelledby="kyon">
   <div class="wrap stack">
     <div class="section-head">
       <p class="eyebrow">यह अभियान क्यों</p>
@@ -159,7 +158,7 @@
 </section>
 
 <!-- ================= सजीव आँकड़े ================= -->
-<section class="section" id="ginti" aria-labelledby="ginti-h" data-camp-count data-camp="kisan23" hidden>
+<section class="section section--tint" id="ginti" aria-labelledby="ginti-h" data-camp-count data-camp="kisan23" hidden>
   <div class="wrap stack">
     <div class="section-head">
       <p class="eyebrow">23 दिसंबर 2026</p>
@@ -171,12 +170,31 @@
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-parenting"></use></svg><b data-stat="kisan23UpvaasSadasya" data-count="0" data-loading>0</b><span>उपवास करने वाले सदस्य</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-village"></use></svg><b data-stat="kisan23Gaon" data-count="0" data-loading>0</b><span>गाँव / शहर</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-pin"></use></svg><b data-stat="kisan23Jile" data-count="0" data-loading>0</b><span data-jile-label>जुड़े हुए जिले</span></div>
-      <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-calendar"></use></svg><b data-stat="kisan23Aayojan" data-count="0" data-loading>0</b><span>दर्ज आयोजन</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-map"></use></svg><b data-stat="kisan23Rajya" data-count="0" data-loading>0</b><span>अन्य राज्य</span></div>
       <div class="counter"><svg aria-hidden="true"><use href="assets/img/icons.svg#ic-globe"></use></svg><b data-stat="kisan23Desh" data-count="0" data-loading>0</b><span>अन्य देश</span></div>
     </div>
-    <p class="form-note center" style="margin-inline:auto">आयोजन सूचना में लिखी अपेक्षित सहभागियों की संख्याएँ अनुमान हैं, इसलिए ऊपर की गिनती में नहीं जोड़ी जातीं।</p>
     <p class="form-note center" style="margin-inline:auto" data-stats-note hidden></p>
+  </div>
+</section>
+
+<!-- ================= जिलेवार ================= -->
+<!-- अपने जिले का नाम देखकर लोग जुड़ते हैं, और जिनका जिला सूची में नहीं है
+     वे उसे सूची में लाने के लिए जुड़ते हैं। दोनों तरफ़ से यही काम करता है।
+     data-jila-src बताता है कि किस अभियान की सूची चाहिए; पुराना deploy यह
+     सूची भेजता ही नहीं, इसलिए खंड छिपा हुआ शुरू होता है। -->
+<section class="section" id="jile" aria-labelledby="jile-h"
+         data-jila-section data-jila-src="kisan23" data-camp="kisan23" hidden>
+  <div class="wrap stack">
+    <div class="section-head">
+      <p class="eyebrow">कहाँ से कितने</p>
+      <h2 id="jile-h">आपके जिले से कितने जुड़े</h2>
+      <p>संख्या उस जिले से सपरिवार उपवास का संकल्प लेने वाले कुल सदस्यों की है।</p>
+    </div>
+    <ul class="jila-list" data-jila-list></ul>
+    <button class="jila-more" type="button" data-jila-more aria-expanded="false" hidden></button>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-bache hidden></p>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-rajya hidden></p>
+    <p class="jila-bahar center" style="margin-inline:auto" data-jila-desh hidden></p>
   </div>
 </section>
 
@@ -279,10 +297,6 @@
         <div class="field">
           <label for="k-gaon">गाँव / कस्बा <span aria-hidden="true">*</span></label>
           <input type="text" id="k-gaon" name="gaon" required>
-        </div>
-        <div class="field" data-show-when="kshetra=राजस्थान">
-          <label for="k-block">ब्लॉक</label>
-          <input type="text" id="k-block" name="block" autocomplete="off">
         </div>
         <div class="field" data-show-when="kshetra=राजस्थान">
           <label for="k-jila">जिला <span aria-hidden="true">*</span></label>
@@ -407,15 +421,6 @@
           <input type="text" id="k-desh-anya" name="deshAnya" data-req aria-describedby="k-desh-anya-hint">
           <span class="hint" id="k-desh-anya-hint">देश का नाम लिखिए, शहर का नहीं।</span>
         </div>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="vayask" value="हाँ" required>मैं 18 वर्ष या उससे अधिक आयु का / की हूँ और अपनी सहभागिता स्वयं दर्ज कर रहा / रही हूँ।</label>
-        </div>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="sahmati" value="हाँ" required>मैंने साझा संकल्प पढ़ा है। मेरा विवरण पंजीकरण, आयोजन समन्वय तथा इससे जुड़े संपर्क के लिए उपयोग किया जा सकता है।</label>
-        </div>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="naamSarvajanik" value="हाँ">मेरा नाम और केवल गाँव या जिला सार्वजनिक सहभागिता सूची में दिखाया जा सकता है। <em>(वैकल्पिक)</em></label>
-        </div>
         <p class="form-note">आपकी जानकारी कहाँ रहती है और कैसे हटवाई जा सकती है, यह <a href="nijta.html">निजता</a> पृष्ठ पर लिखा है।</p>
         <p>
           <button class="btn btn--primary btn--lg" type="submit">
@@ -481,274 +486,8 @@
   </div>
 </section>
 
-<!-- ================= आयोजन सूचना ================= -->
-<section class="section" id="aayojan" aria-labelledby="aayojan-h">
-  <div class="wrap stack">
-    <div class="section-head">
-      <p class="eyebrow">गाँव या संस्था</p>
-      <h2 id="aayojan-h">अपने आयोजन की सूचना दीजिए</h2>
-      <p>अपने गाँव, वार्ड या संस्था में 23 दिसंबर को प्रस्तावित सामूहिक उपवास, संकल्प सभा या संवाद की सूचना दें।</p>
-    </div>
-
-    <div class="callout">
-      <p><strong>यह आयोजन-सूचना है, पंजीकरण नहीं।</strong> इससे पूरे गाँव के सभी निवासी व्यक्तिगत संकल्प लेने वाले नहीं माने जाएँगे। दोनों गिनतियाँ अलग अलग दिखाई जाती हैं और कभी जोड़ी नहीं जातीं।</p>
-    </div>
-
-    <div data-camp-wait data-camp="kisan23" hidden>
-      <div class="callout">
-        <h3>सूचना फ़ॉर्म अभी खुला नहीं है</h3>
-        <p class="mt-2">यह 20 नवंबर 2026 को यहीं खुल जाएगा।</p>
-      </div>
-    </div>
-
-    <div data-camp-shut data-camp="kisan23">
-      <div class="callout">
-        <h3>23 दिसंबर का आयोजन संपन्न हो चुका है</h3>
-        <p class="mt-2">नई आयोजन सूचना अब नहीं ली जा रही।</p>
-      </div>
-    </div>
-
-    <div data-camp-form data-camp="kisan23" hidden>
-      <form class="form" data-demo="kisan23-aayojan-done">
-        <noscript>
-          <p class="form-note"><strong>यह फ़ॉर्म भेजने के लिए जावास्क्रिप्ट चालू होनी चाहिए।</strong> यदि यह संदेश दिख रहा है तो आपकी जानकारी सहेजी नहीं जाएगी। कृपया ब्राउज़र में जावास्क्रिप्ट चालू करें, या <a href="mailto:info@loksankalp.org">info@loksankalp.org</a> पर भेज दें।</p>
-        </noscript>
-        <p hidden aria-hidden="true">
-          <label>यह खाली छोड़ें
-            <input type="text" name="website" tabindex="-1" autocomplete="off">
-          </label>
-        </p>
-        <div class="field">
-          <label for="a-aayojan">आयोजन का नाम <span aria-hidden="true">*</span></label>
-          <input type="text" id="a-aayojan" name="aayojanNaam" required aria-describedby="a-aayojan-hint">
-          <span class="hint" id="a-aayojan-hint">जैसे “ग्राम पंचायत धीरेरां, किसान संकल्प सभा”।</span>
-        </div>
-        <div class="field">
-          <label for="a-prakar">आयोजन का प्रकार <span aria-hidden="true">*</span></label>
-          <select translate="no" id="a-prakar" name="prakar" required>
-            <option value="">चुनिए</option>
-            <option>गाँव</option>
-            <option>वार्ड</option>
-            <option>शिक्षण संस्था</option>
-            <option>अन्य समुदाय</option>
-          </select>
-        </div>
-        <div class="field" role="group" aria-labelledby="a-kshetra-h">
-          <p class="field__head" id="a-kshetra-h">आप कहाँ से भर रहे हैं?</p>
-          <div class="choices choices--wide">
-            <label class="choice"><input type="radio" name="kshetra" value="राजस्थान" checked>राजस्थान</label>
-            <label class="choice"><input type="radio" name="kshetra" value="भारत का अन्य राज्य">भारत का अन्य राज्य</label>
-            <label class="choice"><input type="radio" name="kshetra" value="भारत से बाहर">भारत से बाहर</label>
-          </div>
-        </div>
-        <div class="field">
-          <label for="a-gaon">गाँव / कस्बा <span aria-hidden="true">*</span></label>
-          <input type="text" id="a-gaon" name="gaon" required>
-        </div>
-        <div class="field" data-show-when="kshetra=राजस्थान">
-          <label for="a-block">ब्लॉक</label>
-          <input type="text" id="a-block" name="block" autocomplete="off">
-        </div>
-        <div class="field" data-show-when="kshetra=राजस्थान">
-          <label for="a-jila">जिला <span aria-hidden="true">*</span></label>
-          <select translate="no" id="a-jila" name="jila" data-req>
-            <option value="">जिला चुनें</option>
-<option>अजमेर</option>
-          <option>अलवर</option>
-          <option>उदयपुर</option>
-          <option>करौली</option>
-          <option>कोटपूतली-बहरोड़</option>
-          <option>कोटा</option>
-          <option>खैरथल-तिजारा</option>
-          <option>चित्तौड़गढ़</option>
-          <option>चूरू</option>
-          <option>जयपुर</option>
-          <option>जालौर</option>
-          <option>जैसलमेर</option>
-          <option>जोधपुर</option>
-          <option>झालावाड़</option>
-          <option>झुंझुनू</option>
-          <option>टोंक</option>
-          <option>डीग</option>
-          <option>डीडवाना-कुचामन</option>
-          <option>डूंगरपुर</option>
-          <option>दौसा</option>
-          <option>धौलपुर</option>
-          <option>नागौर</option>
-          <option>पाली</option>
-          <option>प्रतापगढ़</option>
-          <option>फलौदी</option>
-          <option>बांसवाड़ा</option>
-          <option>बाड़मेर</option>
-          <option>बारां</option>
-          <option>बालोतरा</option>
-          <option>बीकानेर</option>
-          <option>बूंदी</option>
-          <option>ब्यावर</option>
-          <option>भरतपुर</option>
-          <option>भीलवाड़ा</option>
-          <option>राजसमंद</option>
-          <option>श्रीगंगानगर</option>
-          <option>सलूम्बर</option>
-          <option>सवाई माधोपुर</option>
-          <option>सिरोही</option>
-          <option>सीकर</option>
-          <option>हनुमानगढ़</option>
-          </select>
-        </div>
-        <div class="field" data-show-when="kshetra=भारत का अन्य राज्य" hidden>
-          <label for="a-rajya">राज्य <span aria-hidden="true">*</span></label>
-          <select translate="no" id="a-rajya" name="rajya" data-req>
-            <option value="">राज्य चुनें</option>
-<option>आंध्र प्रदेश</option>
-              <option>अरुणाचल प्रदेश</option>
-              <option>असम</option>
-              <option>बिहार</option>
-              <option>छत्तीसगढ़</option>
-              <option>गोवा</option>
-              <option>गुजरात</option>
-              <option>हरियाणा</option>
-              <option>हिमाचल प्रदेश</option>
-              <option>झारखंड</option>
-              <option>कर्नाटक</option>
-              <option>केरल</option>
-              <option>मध्य प्रदेश</option>
-              <option>महाराष्ट्र</option>
-              <option>मणिपुर</option>
-              <option>मेघालय</option>
-              <option>मिज़ोरम</option>
-              <option>नागालैंड</option>
-              <option>ओडिशा</option>
-              <option>पंजाब</option>
-              <option>सिक्किम</option>
-              <option>तमिलनाडु</option>
-              <option>तेलंगाना</option>
-              <option>त्रिपुरा</option>
-              <option>उत्तर प्रदेश</option>
-              <option>उत्तराखंड</option>
-              <option>पश्चिम बंगाल</option>
-              <option>अंडमान और निकोबार</option>
-              <option>चंडीगढ़</option>
-              <option>दादरा और नगर हवेली तथा दमन और दीव</option>
-              <option>दिल्ली</option>
-              <option>जम्मू और कश्मीर</option>
-              <option>लद्दाख</option>
-              <option>लक्षद्वीप</option>
-              <option>पुडुचेरी</option>
-          </select>
-        </div>
-        <div class="field" data-show-when="kshetra=भारत से बाहर" hidden>
-          <label for="a-desh">देश <span aria-hidden="true">*</span></label>
-          <select translate="no" id="a-desh" name="desh" data-req data-reveals>
-            <option value="">देश चुनें</option>
-<option>संयुक्त अरब अमीरात</option>
-              <option>अमेरिका</option>
-              <option>सऊदी अरब</option>
-              <option>मलेशिया</option>
-              <option>कुवैत</option>
-              <option>ओमान</option>
-              <option>क़तर</option>
-              <option>ब्रिटेन</option>
-              <option>कनाडा</option>
-              <option>ऑस्ट्रेलिया</option>
-              <option>नेपाल</option>
-              <option>सिंगापुर</option>
-              <option>दक्षिण अफ़्रीका</option>
-              <option>श्रीलंका</option>
-              <option>बहरीन</option>
-              <option>न्यूज़ीलैंड</option>
-              <option>जर्मनी</option>
-              <option>इटली</option>
-              <option>मॉरीशस</option>
-              <option>फ़िजी</option>
-              <option>थाईलैंड</option>
-              <option>म्यांमार</option>
-            <option>अन्य देश</option>
-          </select>
-          <span class="hint">दुबई, शारजाह या अबू धाबी में हैं तो <strong>संयुक्त अरब अमीरात</strong> चुनिए।</span>
-        </div>
-        <div class="field" data-show-when="a-desh=अन्य देश" hidden>
-          <label for="a-desh-anya">देश का नाम <span aria-hidden="true">*</span></label>
-          <input type="text" id="a-desh-anya" name="deshAnya" data-req aria-describedby="a-desh-anya-hint">
-          <span class="hint" id="a-desh-anya-hint">देश का नाम लिखिए, शहर का नहीं।</span>
-        </div>
-        <div class="field">
-          <label for="a-sthal">प्रस्तावित आयोजन स्थल</label>
-          <input type="text" id="a-sthal" name="sthal" autocomplete="off" aria-describedby="a-sthal-hint">
-          <span class="hint" id="a-sthal-hint">जैसे पंचायत भवन, विद्यालय प्रांगण, चौपाल।</span>
-        </div>
-        <div class="field">
-          <label for="a-samay">23 दिसंबर का प्रस्तावित समय</label>
-          <input type="text" id="a-samay" name="samay" autocomplete="off" aria-describedby="a-samay-hint">
-          <span class="hint" id="a-samay-hint">जैसे “सुबह 10 बजे” या “सायं 5 बजे”।</span>
-        </div>
-        <div class="field">
-          <label for="a-gatividhi">गतिविधि</label>
-          <select translate="no" id="a-gatividhi" name="gatividhi">
-            <option value="">चुनिए</option>
-            <option>सामूहिक उपवास</option>
-            <option>संकल्प सभा</option>
-            <option>पारिवारिक या सामुदायिक संवाद</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="a-karyayojana">संक्षिप्त स्थानीय कार्ययोजना</label>
-          <textarea id="a-karyayojana" name="karyayojana" rows="3"></textarea>
-        </div>
-
-        <div class="field">
-          <label for="a-upvaas">उपवास हेतु अपेक्षित वयस्क सहभागी</label>
-          <input type="number" id="a-upvaas" name="upvaasAnumanit" inputmode="numeric" min="0" step="1" aria-describedby="a-anuman-hint">
-        </div>
-        <div class="field">
-          <label for="a-sahyog">बिना उपवास संकल्प या सहयोग हेतु अपेक्षित सहभागी</label>
-          <input type="number" id="a-sahyog" name="sahyogAnumanit" inputmode="numeric" min="0" step="1" aria-describedby="a-anuman-hint">
-          <span class="hint" id="a-anuman-hint">दोनों संख्याएँ अनुमानित रहें। इन्हें व्यक्तिगत पंजीकरणों के साथ जोड़कर कुल नहीं दिखाया जाएगा।</span>
-        </div>
-
-        <div class="field">
-          <label for="a-naam">स्थानीय संयोजक का नाम <span aria-hidden="true">*</span></label>
-          <input type="text" id="a-naam" name="naam" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="a-pad">संयोजक का पद या भूमिका</label>
-          <input type="text" id="a-pad" name="pad" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="a-mobile">संयोजक का मोबाइल <span aria-hidden="true">*</span></label>
-          <input type="tel" id="a-mobile" name="mobile" autocomplete="tel" inputmode="numeric" required aria-describedby="a-mobile-hint">
-          <span class="hint" id="a-mobile-hint">यह सार्वजनिक नहीं होता।</span>
-        </div>
-
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="sahmati" value="हाँ" required>मैं इस आयोजन की सूचना देने के लिए अधिकृत हूँ। संख्याएँ अभी अनुमानित हैं। आयोजन के बाद वास्तविक विवरण और आवश्यक सहमति के साथ फोटो या संकल्प-पत्र साझा करूँगा / करूँगी।</label>
-        </div>
-        <p class="form-note">आपकी जानकारी कहाँ रहती है और कैसे हटवाई जा सकती है, यह <a href="nijta.html">निजता</a> पृष्ठ पर लिखा है।</p>
-        <p>
-          <button class="btn btn--primary btn--lg" type="submit">
-            <svg aria-hidden="true"><use href="assets/img/icons.svg#ic-village"></use></svg>आयोजन की सूचना भेजें
-          </button>
-        </p>
-      </form>
-
-      <div id="kisan23-aayojan-done" hidden>
-        <div class="callout callout--green mt-2">
-          <h3>आपके आयोजन की सूचना दर्ज है।</h3>
-          <p class="mt-2" data-regno-row hidden>सूचना क्रमांक : <strong data-slot="regno"></strong></p>
-          <p class="mt-2">इसे व्यक्तिगत पंजीकरणों से अलग रखा जाएगा। 23 दिसंबर के बाद वास्तविक सहभागिता की रिपोर्ट भेजने का विकल्प उपलब्ध कराया जाएगा।</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout mt-2">
-      <h3>स्थानीय ज़िम्मेदारी</h3>
-      <p class="mt-2">एक संयोजक और संपर्क टीम तय करें। नशामुक्त जीवन के अच्छे व्यक्तिगत उदाहरण और स्थानीय विश्वास वाले लोगों को नेतृत्व दें। महिलाओं, शिक्षकों, युवाओं और सम्मानित स्थानीय व्यक्तियों को संवाद में अवसर दें।</p>
-    </div>
-  </div>
-</section>
-
 <!-- ================= उपवास से व्यवहार तक ================= -->
-<section class="section section--tint" aria-labelledby="vyavhar">
+<section class="section" aria-labelledby="vyavhar">
   <div class="wrap stack">
     <div class="section-head">
       <p class="eyebrow">उपवास से व्यवहार तक</p>
@@ -760,27 +499,6 @@
       <li>बच्चों से संवाद करना।</li>
       <li>गाँव में स्वैच्छिक संकल्प सभा आयोजित करना।</li>
     </ol>
-  </div>
-</section>
-
-<!-- ================= जिलेवार ================= -->
-<!-- अपने जिले का नाम देखकर लोग जुड़ते हैं, और जिनका जिला सूची में नहीं है
-     वे उसे सूची में लाने के लिए जुड़ते हैं। दोनों तरफ़ से यही काम करता है।
-     data-jila-src बताता है कि किस अभियान की सूची चाहिए; पुराना deploy यह
-     सूची भेजता ही नहीं, इसलिए खंड छिपा हुआ शुरू होता है। -->
-<section class="section" id="jile" aria-labelledby="jile-h"
-         data-jila-section data-jila-src="kisan23" data-camp="kisan23" hidden>
-  <div class="wrap stack">
-    <div class="section-head">
-      <p class="eyebrow">कहाँ से कितने</p>
-      <h2 id="jile-h">आपके जिले से कितने जुड़े</h2>
-      <p>संख्या उस जिले से सपरिवार उपवास का संकल्प लेने वाले कुल सदस्यों की है।</p>
-    </div>
-    <ul class="jila-list" data-jila-list></ul>
-    <button class="jila-more" type="button" data-jila-more aria-expanded="false" hidden></button>
-    <p class="jila-bahar center" style="margin-inline:auto" data-jila-bache hidden></p>
-    <p class="jila-bahar center" style="margin-inline:auto" data-jila-rajya hidden></p>
-    <p class="jila-bahar center" style="margin-inline:auto" data-jila-desh hidden></p>
   </div>
 </section>
 
