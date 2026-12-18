@@ -37,3 +37,14 @@ body{font-family:"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antial
   border:1px solid var(--lakeer);border-radius:10px}
 .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
 .qr-kahe{font-size:26px;color:var(--soft);margin-top:18px}
+
+/* सौजन्य और लोगो वाले पर्दे */
+.sauj{font-size:34px;color:var(--kesari);margin-bottom:34px;font-weight:600}
+.sangh{font-family:"Tiro Devanagari Hindi",serif;font-size:60px;color:var(--gehra);
+  line-height:1.45}
+.sangh span{display:block}
+.sangh em{font-style:normal;font-size:46px;color:var(--soft)}
+/* लोगो : भेजी हुई फ़ाइल की काली पृष्ठभूमि हटाकर रखी है, इसलिए क्रीम पर
+   बैठ जाता है। चौड़ाई बाँधी, वरना 1407px का चित्र पूरा पर्दा घेर लेता। */
+.chinh{width:760px;margin:0 auto}
+.chinh img{width:100%;height:auto;display:block}
