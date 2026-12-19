@@ -1,0 +1,50 @@
+/* AI वॉइसओवर वाली वीडियो के दो ठहरे हुए पर्दे, 1080 x 1920।
+ *
+ * ये हिलते नहीं, जान बूझकर। दोनों ओर दस-दस सेकंड चलती फ़ुटेज है;
+ * बीच में एक ठहरा हुआ पर्दा अपने आप भारी पड़ता है। और ज़ूम करने पर
+ * देवनागरी के अक्षर नरम पड़ जाते हैं, जो 1080 चौड़ाई में साफ़ दिखता है।
+ */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--kagaz)}
+body{font-family:"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased;
+     text-rendering:optimizeLegibility;display:grid;place-items:center}
+.card{text-align:center;padding:0 72px;max-width:1000px}
+.rule{width:150px;height:7px;background:var(--kesari);margin:0 auto 46px;border-radius:4px}
+.kab{font-size:34px;letter-spacing:0;color:var(--kesari);margin-bottom:26px;font-weight:600}
+.chitra{width:600px;height:750px;margin:0 auto 46px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--lakeer);background:#EFEAE1}
+.chitra img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.naam{font-family:"Tiro Devanagari Hindi",serif;font-size:82px;color:var(--gehra);line-height:1.28}
+.bhumika{font-size:34px;color:var(--soft);line-height:1.5;margin-top:20px}
+/* style.css का .patta पर्दे की तली से चिपका देता है (position:absolute)।
+   वहाँ वह चित्र से इतना दूर जा पड़ता है कि अनाथ लगता है। यहाँ उसे
+   उपशीर्षक के नीचे ही रखना है, जहाँ वह चित्र का श्रेय लगे। */
+.patta{position:static;font-size:24px;color:#8794A6;line-height:1.5;margin-top:34px}
+.bada{font-family:"Tiro Devanagari Hindi",serif;font-size:96px;color:var(--gehra);line-height:1.3}
+.pata{font-size:46px;color:var(--kesari);margin-top:42px;font-weight:600}
+.dwara{font-size:27px;color:var(--soft);line-height:1.6;margin-top:56px}
+.chaap{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px}
+.chaap img{width:56px;height:56px}
+.chaap span{font-family:"Tiro Devanagari Hindi",serif;font-size:40px;color:var(--gehra)}
+
+/* QR : वीडियो देखते हुए कोई दूसरे फ़ोन से पढ़ेगा, इसलिए नापकर बड़ा रखा।
+ * 380px यानी पर्दे की चौड़ाई का एक तिहाई से ज़्यादा; 33 खानों वाले इस
+ * कोड में हर खाना लगभग 10px का पड़ता है, जो दबाव (compression) झेल
+ * जाता है। सफ़ेद किनारा जान बूझकर है : उसके बिना कोड पढ़ा नहीं जाता।
+ * रंग काला-सफ़ेद ही रखा, क्रीम पर नहीं : पढ़ने की पक्की शर्त पहले है।
+ */
+.qr{width:380px;height:380px;margin:40px auto 0;padding:14px;background:#fff;
+  border:1px solid var(--lakeer);border-radius:10px}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qr-kahe{font-size:26px;color:var(--soft);margin-top:18px}
+
+/* सौजन्य और लोगो वाले पर्दे */
+.sauj{font-size:34px;color:var(--kesari);margin-bottom:34px;font-weight:600}
+.sangh{font-family:"Tiro Devanagari Hindi",serif;font-size:60px;color:var(--gehra);
+  line-height:1.45}
+.sangh span{display:block}
+.sangh em{font-style:normal;font-size:46px;color:var(--soft)}
+/* लोगो : भेजी हुई फ़ाइल की काली पृष्ठभूमि हटाकर रखी है, इसलिए क्रीम पर
+   बैठ जाता है। चौड़ाई बाँधी, वरना 1407px का चित्र पूरा पर्दा घेर लेता। */
+.chinh{width:760px;margin:0 auto}
+.chinh img{width:100%;height:auto;display:block}
