@@ -106,12 +106,26 @@ Magnific के खाते में, क्रम से। पर्चि�
 | 01 | 01-ummeed  | 10 s | xSCkv1SjfW |
 | 02 | 02-school  | 10 s | 3zSNlX9REY |
 | 03 | 03-samay   |  5 s | gOHLQVNSXO |
-| 04 | 04-ulajhan | 10 s | w45gqIx7EI |
+| 04 | 04-ulajhan | 10 s | P3xOeo242C |
 | 05 | 05-dost    |  5 s | dtGD23VXSL |
 | 06 | 06-akela   |  5 s | p82VRWxehw |
 | 07 | 07-raat    | 10 s | gOHLFwFSXO |
-| 08 | 08-baat    |  5 s | 1la5vJCr4r |
+| 08 | 08-baat    |  5 s | s7QjnZul8e |
 | 09 | 09-maa     | 10 s | 4RjOxti9Aa |
 | 10 | 10-parivar |  5 s | 5jmHtVtKxe |
 | 11 | 12-upvaas  | 10 s | 79KS5HiJAL |
 | 12 | 11-sanjh   | 10 s | dtGDAWoXSL |
+
+### 21 दिसंबर, शाम : दो तस्वीरें बदलीं
+
+दृश्य 04 और 08 में लड़के के सिर पर साफ़ा बन गया था। टीम ने कहा कि
+किशोर सादा कुरता-पजामा पहने, सिर खुला। दोनों दोबारा बनाईं।
+
+prompt में "no turban" लिखना काफ़ी नहीं होता, क्योंकि उसी वाक्य में
+आगे साफ़े का ज़िक्र रहता है और मॉडल उसे उठा लेता है। जो चला वह यह :
+लड़के के लिए अलग से **BARE-HEADED** लिखिए और गिनाइए कि क्या नहीं
+चाहिए (no turban, no cap, no cloth, just short black hair), और जहाँ
+बड़ा आदमी भी फ़्रेम में हो वहाँ साफ़े वाला नियम सिर्फ़ उसी पर लगाइए,
+सबके लिए नहीं।
+
+पुरानी दोनों तस्वीरें Magnific में पड़ी रहेंगी, इस्तेमाल नहीं होंगी।
