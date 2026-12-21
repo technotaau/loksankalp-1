@@ -9,6 +9,10 @@
 # जाती, और हर जगह लोग इतनी दूर हैं कि हाथ कुछ ही pixel के पड़ते हैं।
 #
 # चलाने से पहले बारहों क्लिप $D/clips में इन्हीं नामों से रख दीजिए।
+#
+# Kling Relax में 720x1276 देता है, 1080x1920 नहीं। अनुपात भी ज़रा अलग
+# है (0.5643 बनाम 0.5625), इसलिए सीधे scale=1080:1920 करने पर तस्वीर
+# हल्की सी खिंच जाती है। इसीलिए नीचे पहले भरकर फिर काटा जाता है।
 set -euo pipefail
 D=${1:?काम करने की जगह बताइए}
 C=$D/clips; S=$D/seg; O=$D/out
@@ -39,7 +43,7 @@ for i in "${!LIST[@]}"; do
   read -r f ss len <<< "${LIST[$i]}"
   [ -f "$f" ] || { echo "नहीं मिली : $f" >&2; exit 1; }
   IN+=(-ss "$ss" -t "$len" -i "$f")
-  FC+="[$i:v]scale=1080:1920,setsar=1,fps=24,format=yuv420p[v$i];"
+  FC+="[$i:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=24,format=yuv420p[v$i];"
 done
 off=0; prev="[v0]"
 for ((i=1;i<n;i++)); do
@@ -58,6 +62,6 @@ ffmpeg -y -v error -stats "${IN[@]}" -i "$D/mix.wav" \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest \
   "$O/abhibhavak-1080.mp4"
 
-ffmpeg -y -v error -i "$O/abhibhavak-1080.mp4" -vf "scale=608:1080" \
+ffmpeg -y -v error -i "$O/abhibhavak-1080.mp4" -vf "scale='min(608,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:v libx264 -crf 28 -preset slow -profile:v main -pix_fmt yuv420p \
   -c:a aac -b:a 96k -movflags +faststart "$O/abhibhavak-608.mp4"
