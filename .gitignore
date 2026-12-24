@@ -14,5 +14,6 @@ docs/*
 # इसलिए वह शाखा में रहता है। परोसा फिर भी नहीं जाता : deploy.yml उठाने
 # से पहले पूरा docs/ हटा देता है। बिना जाँचा डेटासेट यहाँ कभी मत डालिए।
 !docs/STATE.md
+!docs/AGLA-CHARAN.md
 video/kati/
 saathi/awaz/namune/

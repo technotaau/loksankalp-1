@@ -237,15 +237,29 @@ curl -sSL "$URL?stats=1" | python3 -m json.tool | head -20
 पढ़ने का तरीक़ा :
 
 ```bash
-git fetch origin docs-archive-2026-10-29
-A=$(git rev-parse FETCH_HEAD)
-git show $A:docs/STATE.md | less      # आज की स्थिति, यही पहले पढ़िए
-git show $A --stat                    # और क्या-क्या है
+cat docs/STATE.md                     # यही पहले पढ़िए
+cat docs/AGLA-CHARAN.md               # अगला चरण
+
+git fetch origin docs-archive-2026-10-29   # पुराने काग़ज़
+A=$(git rev-parse FETCH_HEAD); git show $A --stat
 ```
+
+> **repo सार्वजनिक है**, इसलिए `docs-archive` शाखा के काग़ज़ GitHub पर
+> सबको दिखते हैं। उन्हें छिपा हुआ मत समझिए और कुछ गुप्त वहाँ मत लिखिए।
+
+**दो फ़ाइलें शाखा में ही हैं**, इसलिए उन्हें सीधे पढ़िए, कुछ fetch करने
+की ज़रूरत नहीं। परोसी वे फिर भी नहीं जातीं, क्योंकि `deploy.yml` उठाने से
+पहले पूरा `docs/` हटा देता है :
 
 | फ़ाइल | क्या है |
 |---|---|
-| `docs/STATE.md` | चालू स्थिति, deploy का ब्योरा, खुले काम, बीती ग़लतियाँ |
+| `docs/STATE.md` | **आज क्या सच है।** सबसे पहले यही पढ़िए |
+| `docs/AGLA-CHARAN.md` | अगला चरण : क्या बनाना है, क्यों, और टीम से क्या चाहिए |
+
+बाक़ी काग़ज़ पुरानी शाखा में हैं :
+
+| फ़ाइल | क्या है |
+|---|---|
 | `docs/CAMPAIGN.md` | क्या छप सकता है, नामों की अनुमति |
 | `docs/BUILD-SPEC.md` | नया पन्ना कैसे बनता है |
 | `docs/FORMS.md` | पिछले हिस्से का विस्तार |
