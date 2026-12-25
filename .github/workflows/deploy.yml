@@ -36,8 +36,10 @@ jobs:
       # उन्हें यहीं, उठाने से ठीक पहले हटाया जाता है। checkout में ही
       # हटते हैं, commit में नहीं, इसलिए repo में ज्यों के त्यों रहते हैं।
       # यह क़दम हटाइए मत : हटते ही loksankalp.org/docs/ खुलने लगेगा।
+      # .claude/ भी यहीं हटता है : उठाने वाला action सिर्फ़ .git और .github
+      # छोड़ता है, बाक़ी छिपी फ़ाइलें (जैसे .gitignore) साइट पर खुलती हैं।
       - name: निजी काग़ज़ हटाइए
-        run: rm -rf docs
+        run: rm -rf docs .claude
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
