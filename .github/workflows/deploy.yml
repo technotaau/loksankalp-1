@@ -32,6 +32,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate HTML, links, a11y and SEO
         run: python3 tools/check.py
+      # निजी काग़ज़ परोसे नहीं जाते। Pages पूरी शाखा उठाता है, इसलिए
+      # उन्हें यहीं, उठाने से ठीक पहले हटाया जाता है। checkout में ही
+      # हटते हैं, commit में नहीं, इसलिए repo में ज्यों के त्यों रहते हैं।
+      # यह क़दम हटाइए मत : हटते ही loksankalp.org/docs/ खुलने लगेगा।
+      - name: निजी काग़ज़ हटाइए
+        run: rm -rf docs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
