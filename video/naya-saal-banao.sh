@@ -43,10 +43,22 @@ ffmpeg -y -hide_banner -loglevel error \
   -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -movflags +faststart \
   bina-awaz.mp4
 
-# खाली आवाज़ की पट्टी : कुछ प्रोजेक्टर बिना आवाज़ वाली फ़ाइल पर अटक जाते हैं।
+# 5. संगीत। तानपूरे का सुर, यहीं बना हुआ।
+#
+#    Magnific से पटरी बनाने में 80 credits लगते हैं और खाते में 16 थे।
+#    बाहर से कोई पटरी उठाना ठीक नहीं, क्योंकि अधिकार साफ़ होने चाहिए।
+#    इसलिए सुर video/tanpura.py बनाता है और उस पर किसी और का दावा नहीं।
+#
+#    -18 LUFS : यही अकेली आवाज़ है, इसलिए सुनाई देनी चाहिए, पर पढ़ने में
+#    बाधा न बने। बोली वाली वीडियो में संगीत -28 के आसपास रहता है।
+SEC=$(ffprobe -v error -show_entries format=duration -of csv=p=0 bina-awaz.mp4)
+python3 "$OLDPWD/video/tanpura.py" "$SEC" tanpura.wav
+ffmpeg -y -hide_banner -loglevel error -i tanpura.wav \
+  -af "loudnorm=I=-18:TP=-1.5:LRA=11" -ar 48000 -ac 2 sur.wav
+
 ffmpeg -y -hide_banner -loglevel error \
-  -i bina-awaz.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo \
-  -c:v copy -c:a aac -b:a 96k -shortest -movflags +faststart \
+  -i bina-awaz.mp4 -i sur.wav \
+  -c:v copy -c:a aac -b:a 128k -shortest -movflags +faststart \
   naya-saal-2027.mp4
 
 # हल्की प्रति : WhatsApp और ईमेल के लिए।
@@ -56,12 +68,12 @@ ffmpeg -y -hide_banner -loglevel error \
 # चौड़े हो गए थे। अब सिर्फ़ लंबी भुजा 1280 पर बाँधी जाती है और अनुपात
 # अपने आप बना रहता है, इसलिए एक ही हुक्म दोनों पर चलता है।
 ffmpeg -y -hide_banner -loglevel error \
-  -i bina-awaz.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo \
+  -i bina-awaz.mp4 -i sur.wav \
   -vf "scale='min(1280,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
-  -c:a aac -b:a 64k -shortest -movflags +faststart \
+  -c:a aac -b:a 96k -shortest -movflags +faststart \
   naya-saal-2027-halka.mp4
 
-rm -f bina-awaz.mp4
+rm -f bina-awaz.mp4 tanpura.wav sur.wav
 rm -rf frames
 
 echo

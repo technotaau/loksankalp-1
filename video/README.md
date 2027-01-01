@@ -30,6 +30,7 @@ bash video/banao.sh
 | `video.html` | पन्ना |
 | `render.mjs` | फ़्रेम बनाता है |
 | `banao.sh` | सब मिलाकर वीडियो |
+| `tanpura.py` | तानपूरे का सुर, वीडियो के नीचे बिछाने के लिए। किसी भी लंबाई का : `python3 video/tanpura.py 38 sur.wav` |
 
 ## पर्दों की किस्में
 
